@@ -55,7 +55,7 @@ Everything that touches time or randomness can be injected (`sleep`, `random`, a
 
 ## The simulator
 
-Open `examples/index.html`. Four groups of the same clients send the same traffic to a server that goes down for a few seconds. The only difference is the retry rule:
+Live: https://retry-storm-examples.vercel.app/ or open `examples/index.html`. Four groups of the same clients send the same traffic to a server that goes down for a few seconds. The only difference is the retry rule:
 
 1. Retry immediately
 2. Backoff, no jitter
