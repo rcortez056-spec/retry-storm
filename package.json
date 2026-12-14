@@ -1,0 +1,14 @@
+{
+  "name": "retry-storm",
+  "version": "1.0.0",
+  "description": "Retry with backoff, jitter and a shared retry budget, plus a simulator that shows why the budget matters.",
+  "main": "examples/retry-storm.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "private": false
+}
