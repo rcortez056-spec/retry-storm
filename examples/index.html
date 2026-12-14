@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>retry-storm</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>retry-storm</h1>
+  <p class="tag">A server goes down for a few seconds. Watch what the clients' retries do to it.</p>
+  <p class="why">Same clients, same outage, same traffic. Only the retry rule changes. This is a simulation with a simple model, not a measurement of a real system. <a href="https://github.com/rcortez056-spec/retry-storm#how-the-simulation-works">How it works</a></p>
+</header>
+
+<section class="controls" aria-label="Simulation settings">
+  <label class="ctl">
+    <span>Outage length <output id="o-len">10 s</output></span>
+    <input type="range" id="len" min="3" max="25" step="1" value="10">
+  </label>
+  <label class="ctl">
+    <span>Clients <output id="o-cli">120</output></span>
+    <input type="range" id="cli" min="60" max="180" step="10" value="120">
+  </label>
+  <label class="chk">
+    <input type="checkbox" id="pen" checked>
+    <span>Server slows down while overloaded</span>
+  </label>
+  <div class="btns">
+    <button type="button" id="replay" class="primary">Replay</button>
+    <button type="button" id="reseed">New random run</button>
+  </div>
+  <p class="hint" id="hint"></p>
+</section>
+
+<section class="legend" aria-hidden="true">
+  <span><i class="sw load"></i>attempts per second reaching the server</span>
+  <span><i class="sw good"></i>attempts it completed</span>
+  <span><i class="sw cap"></i>server capacity</span>
+  <span><i class="sw out"></i>outage</span>
+</section>
+
+<main id="charts"></main>
+
+<footer>
+  <p>Every chart uses the same vertical scale, so the heights are comparable. Replay draws the same run again. New random run changes the arrivals and the jitter.</p>
+</footer>
+
+<script src="retry-storm.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
